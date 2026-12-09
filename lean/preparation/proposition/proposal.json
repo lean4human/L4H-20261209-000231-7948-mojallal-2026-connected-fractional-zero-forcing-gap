@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A fort is a nonempty set $F\\subseteq V(G)$ such that no vertex outside $F$ has exactly one neighbor in $F$. The fractional zero forcing number $Z^*(G)$ is the minimum of $\\sum_{v\\in V(G)} w_v$ over nonnegative real vertex weights satisfying $\\sum_{v\\in F} w_v\\ge 1$ for every fort $F$.",
+      "id": "fort-cover-lp",
+      "lean_fragment": "def MojallalQ61.IsFort {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (F : Finset V) : Prop :=\n  F.Nonempty ∧ ∀ v ∉ F, ((Finset.univ.filter (G.Adj v)) ∩ F).card ≠ 1\n\n/-- Feasible weights for the fort-cover linear program in equation (2.1). -/\ndef MojallalQ61.FeasibleWeight {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (w : V → ℝ) : Prop :=\n  (∀ v, 0 ≤ w v) ∧ ∀ F, MojallalQ61.IsFort G F → 1 ≤ ∑ v ∈ F, w v\n\n/-- The infimum of feasible total weights is the attained LP minimum. -/\nnoncomputable def MojallalQ61.fractionalZeroForcing {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ :=\n  sInf {z | ∃ w : V → ℝ, MojallalQ61.FeasibleWeight G w ∧ z = ∑ v, w v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximum nullity $M(G)$ is the largest real kernel dimension among real symmetric matrices indexed by $V(G)$ with $a_{uv}\\ne 0$ if and only if $uv\\in E(G)$ for distinct $u,v$. Diagonal entries are unrestricted.",
+      "id": "real-symmetric-nullity",
+      "lean_fragment": "def MojallalQ61.SymGraphMatrices {V : Type} (G : SimpleGraph V) : Set (Matrix V V ℝ) :=\n  {A | A.IsSymm ∧ ∀ u v : V, u ≠ v → (A u v ≠ 0 ↔ G.Adj u v)}\n\n/-- Real dimension of the right kernel. -/\nnoncomputable def MojallalQ61.matrixNullity {V : Type} [Fintype V] [DecidableEq V]\n    (A : Matrix V V ℝ) : ℕ :=\n  Module.finrank ℝ (LinearMap.ker A.mulVecLin)\n\n/-- The supremum of the nonempty, bounded set of nullities is its maximum. -/\nnoncomputable def MojallalQ61.maxSymNullity {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : ℕ :=\n  sSup (MojallalQ61.matrixNullity '' MojallalQ61.SymGraphMatrices G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $Z^*(G)-M(G)$ unbounded above among finite connected simple graphs? Equivalently, for every $L\\in\\mathbb R$, does there exist a finite connected simple graph $G$ with the following property?\n$$\nL<Z^*(G)-M(G)\n$$",
+      "id": "connected-unbounded-gap",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ L : ℝ, ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)\n    (G : SimpleGraph V) (_ : DecidableRel G.Adj),\n    G.Connected ∧\n      L < MojallalQ61.fractionalZeroForcing G - (MojallalQ61.maxSymNullity G : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d2c81f66dc978eee145daa5996bdbeabc550e201",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes a connected finite simple graph witness for each real threshold. It expresses Z* through the all-fort linear program and M through the dimensions of the kernels of the allowed real symmetric matrices.",
+      "credit": "Seyed Ahmad Mojallal posed Question 6.1 in arXiv:2612.08785v1 on 5 December 2026. The affirmative bounded-degree construction is formalized by TrureTuring contributors in connected_bounded_degree_gap_unbounded at dd06a8dfa44d985b88bc969d27ca6029e9092e9c.",
+      "motivation": "Mojallal's 17-vertex connected graph has Z* − M = 1/3. Disjoint copies amplify that gap. Question 6.1 asks whether the gap can grow arbitrarily large among connected graphs.",
+      "statement": "Is $Z^*(G)-M(G)$ unbounded above among finite connected simple graphs? Equivalently, for every $L\\in\\mathbb R$, does there exist a finite connected simple graph $G$ with the following property?\n$$\nL<Z^*(G)-M(G)\n$$\n\nA fort is a nonempty set $F\\subseteq V(G)$ such that no vertex outside $F$ has exactly one neighbor in $F$. The fractional zero forcing number $Z^*(G)$ is the minimum of $\\sum_{v\\in V(G)} w_v$ over nonnegative real vertex weights satisfying $\\sum_{v\\in F} w_v\\ge 1$ for every fort $F$. The maximum nullity $M(G)$ is the largest real kernel dimension among real symmetric matrices indexed by $V(G)$ with $a_{uv}\\ne 0$ if and only if $uv\\in E(G)$ for distinct $u,v$. Diagonal entries are unrestricted.",
+      "title": "Mojallal’s Question 6.1 on the fractional zero forcing gap in connected graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标对每个实数阈值要求一个有限连通简单图，用覆盖全部堡垒的线性规划定义 Z*，用具有精确边支撑的实对称矩阵的最大核维数定义 M。",
+      "credit": "Seyed Ahmad Mojallal 于 2026 年 12 月 5 日在 arXiv:2612.08785v1 提出问题 6.1。TrureTuring 贡献者在固定提交 dd06a8dfa44d985b88bc969d27ca6029e9092e9c 的 connected_bounded_degree_gap_unbounded 中形式化了有界度的肯定解答。",
+      "motivation": "Mojallal 构造了差值 Z* − M 为 1/3 的 17 顶点连通图。不交并可放大该差值。问题 6.1 询问连通图上的差值能否任意大。",
+      "statement": "在有限连通简单图中，$Z^*(G)-M(G)$ 是否无上界？等价地，对每个 $L\\in\\mathbb R$，是否存在满足下式的有限连通简单图 $G$？\n$$\nL<Z^*(G)-M(G)\n$$\n\n堡垒（fort）是非空顶点集 $F\\subseteq V(G)$，且 $F$ 外的每个顶点在 $F$ 中的邻点数都不等于一。分数零迫数 $Z^*(G)$ 是非负实顶点权重的总和 $\\sum_{v\\in V(G)} w_v$ 的最小值，其中每个堡垒 $F$ 都须满足 $\\sum_{v\\in F} w_v\\ge 1$。最大零化度 $M(G)$ 是按 $V(G)$ 索引的实对称矩阵的核在实数域上的最大维数。对互异顶点 $u,v$，要求 $a_{uv}\\ne 0$ 当且仅当 $uv\\in E(G)$。对角元任意。",
+      "title": "Mojallal 关于连通图分数零迫数与最大零化度之差的问题 6.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-000231-7948-mojallal-2026-connected-fractional-zero-forcing-gap",
+  "review_scope": {
+    "boundary_cases": "Connectedness supplies a vertex. Singleton graphs are allowed. The LP uses all nonempty forts, and an outside vertex can have zero or at least two neighbors in the fort. The strict comparison covers every real threshold, including zero and negative numbers.",
+    "correspondence": {
+      "conclusion": "The difference subtracts the real coercion of M(G) from Z*(G) for the same graph, and is strictly greater than L.",
+      "correspondence": "For any real threshold, unboundedness above means a graph has gap strictly above it. The two extrema are attained.",
+      "definitions": "The fort, the all-fort LP and the real symmetric exact-pattern kernel dimension match §§1–2.",
+      "hypotheses": "Graph finiteness, simplicity, undirected adjacency and connectedness are the whole domain of Question 6.1.",
+      "reviewer": "site-review-lIuSmk0uSDhf3TLo2zfn-0VyIeXjTCXlKNj8w6h6BEI",
+      "scope": "Seyed Ahmad Mojallal poses Question 6.1 in v1. Theorem 1.1 supplies a connected gap of 1/3. Corollary 5.1 supplies unbounded gaps via disjoint unions. Questions 6.2 and 6.3 concern the fort number and ordinary zero forcing when Z* = Z. TrureTuring's positive answer uses one connected graph of maximum degree at most 70 for every threshold. The degree bound is a feature of that construction.",
+      "source_statement": "Question 6.1, section 6, p. 17. Is Z*(G) − M(G) unbounded among connected graphs?"
+    },
+    "dependencies": "The frozen file depends on the pinned Mathlib simple graph, matrix, finite dimension, and real topology modules. Source review follows arXiv:2612.08785v1 sections 1, 2 and 6. The later TrureTuring certificate is a separate proof of the target.",
+    "domains": "The threshold and LP weights are real. The witnesses are finite simple undirected graphs with a nonempty connected vertex set. Decidable equality and adjacency can be supplied on every finite graph. Nullities are natural numbers before real coercion.",
+    "nonvacuity": "All-one weights give a feasible point. On the closed feasible sublevel at that cost, each coordinate lies in the compact cube [0, |V|]^V. The total weight attains its infimum there. The adjacency matrix is admissible, and all nullities are naturals at most |V|, so their supremum is attained.",
+    "preparer": "site-publication-d2c81f66dc978eee145daa5996bdbeabc550e201",
+    "reviewer": "site-review-lIuSmk0uSDhf3TLo2zfn-0VyIeXjTCXlKNj8w6h6BEI",
+    "source_sha256": "c061c21b72189e911d81715a0f44d0bbab74a86df75d8ae15aa684eec136da24",
+    "target_digest": "1543c9ee7044c1699ac4d8721bd32b53bc328859880240e238116267dcd21af8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seyed Ahmad Mojallal"
+    ],
+    "locator": "arXiv:2612.08785v1, §6, Question 6.1, printed and PDF p. 17",
+    "path": "README.md",
+    "prior_credit": "Mojallal’s Theorem 1.1 gives a connected graph with gap 1/3, and Corollary 5.1 gives arbitrarily large gaps by disjoint unions. TrureTuring contributors give an affirmative solution by constructing a family of connected graphs of maximum degree at most 70 with an unbounded gap in connected_bounded_degree_gap_unbounded at the cited revision.",
+    "revision": "d2c81f66dc978eee145daa5996bdbeabc550e201",
+    "sha256": "c061c21b72189e911d81715a0f44d0bbab74a86df75d8ae15aa684eec136da24"
+  },
+  "source_digest": "c061c21b72189e911d81715a0f44d0bbab74a86df75d8ae15aa684eec136da24",
+  "sources": {
+    "README.md": {
+      "sha256": "c061c21b72189e911d81715a0f44d0bbab74a86df75d8ae15aa684eec136da24"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.LinearAlgebra.Matrix.Symmetric\nimport Mathlib.LinearAlgebra.Matrix.ToLin\nimport Mathlib.LinearAlgebra.Dimension.Finrank\nimport Mathlib.Topology.Algebra.Ring.Real\n\nopen scoped BigOperators Matrix\n\n/-- A fort is nonempty and no vertex outside it has exactly one neighbor in it. -/\ndef MojallalQ61.IsFort {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (F : Finset V) : Prop :=\n  F.Nonempty ∧ ∀ v ∉ F, ((Finset.univ.filter (G.Adj v)) ∩ F).card ≠ 1\n\n/-- Feasible weights for the fort-cover linear program in equation (2.1). -/\ndef MojallalQ61.FeasibleWeight {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (w : V → ℝ) : Prop :=\n  (∀ v, 0 ≤ w v) ∧ ∀ F, MojallalQ61.IsFort G F → 1 ≤ ∑ v ∈ F, w v\n\n/-- The infimum of feasible total weights is the attained LP minimum. -/\nnoncomputable def MojallalQ61.fractionalZeroForcing {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : ℝ :=\n  sInf {z | ∃ w : V → ℝ, MojallalQ61.FeasibleWeight G w ∧ z = ∑ v, w v}\n\n/-- Real symmetric matrices with exact off-diagonal edge support. -/\ndef MojallalQ61.SymGraphMatrices {V : Type} (G : SimpleGraph V) : Set (Matrix V V ℝ) :=\n  {A | A.IsSymm ∧ ∀ u v : V, u ≠ v → (A u v ≠ 0 ↔ G.Adj u v)}\n\n/-- Real dimension of the right kernel. -/\nnoncomputable def MojallalQ61.matrixNullity {V : Type} [Fintype V] [DecidableEq V]\n    (A : Matrix V V ℝ) : ℕ :=\n  Module.finrank ℝ (LinearMap.ker A.mulVecLin)\n\n/-- The supremum of the nonempty, bounded set of nullities is its maximum. -/\nnoncomputable def MojallalQ61.maxSymNullity {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : ℕ :=\n  sSup (MojallalQ61.matrixNullity '' MojallalQ61.SymGraphMatrices G)\n\n/-- Mojallal, Question 6.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ L : ℝ, ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V)\n    (G : SimpleGraph V) (_ : DecidableRel G.Adj),\n    G.Connected ∧\n      L < MojallalQ61.fractionalZeroForcing G - (MojallalQ61.maxSymNullity G : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "1543c9ee7044c1699ac4d8721bd32b53bc328859880240e238116267dcd21af8"
+  },
+  "target_id": "proposition"
+}
