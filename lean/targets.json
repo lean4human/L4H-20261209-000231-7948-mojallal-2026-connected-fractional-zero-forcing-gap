@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-000231-7948-mojallal-2026-connected-fractional-zero-forcing-gap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is $Z^*(G)-M(G)$ unbounded above among finite connected simple graphs? Equivalently, for every $L\\in\\mathbb R$, does there exist a finite connected simple graph $G$ with the following property?\n$$\nL<Z^*(G)-M(G)\n$$\n\nA fort is a nonempty set $F\\subseteq V(G)$ such that no vertex outside $F$ has exactly one neighbor in $F$. The fractional zero forcing number $Z^*(G)$ is the minimum of $\\sum_{v\\in V(G)} w_v$ over nonnegative real vertex weights satisfying $\\sum_{v\\in F} w_v\\ge 1$ for every fort $F$. The maximum nullity $M(G)$ is the largest real kernel dimension among real symmetric matrices indexed by $V(G)$ with $a_{uv}\\ne 0$ if and only if $uv\\in E(G)$ for distinct $u,v$. Diagonal entries are unrestricted.",
+          "title": "Mojallal’s Question 6.1 on the fractional zero forcing gap in connected graphs",
+          "value": "This asks whether imposing connectedness can bound the separation between the fort-cover linear program and maximum real symmetric matrix nullity."
+        },
+        "zh": {
+          "statement": "在有限连通简单图中，$Z^*(G)-M(G)$ 是否无上界？等价地，对每个 $L\\in\\mathbb R$，是否存在满足下式的有限连通简单图 $G$？\n$$\nL<Z^*(G)-M(G)\n$$\n\n堡垒（fort）是非空顶点集 $F\\subseteq V(G)$，且 $F$ 外的每个顶点在 $F$ 中的邻点数都不等于一。分数零迫数 $Z^*(G)$ 是非负实顶点权重的总和 $\\sum_{v\\in V(G)} w_v$ 的最小值，其中每个堡垒 $F$ 都须满足 $\\sum_{v\\in F} w_v\\ge 1$。最大零化度 $M(G)$ 是按 $V(G)$ 索引的实对称矩阵的核在实数域上的最大维数。对互异顶点 $u,v$，要求 $a_{uv}\\ne 0$ 当且仅当 $uv\\in E(G)$。对角元任意。",
+          "title": "Mojallal 关于连通图分数零迫数与最大零化度之差的问题 6.1",
+          "value": "此题检验连通性是否能给堡垒覆盖线性规划最优值与实对称矩阵最大零化度之间的差值带来统一上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Seyed Ahmad Mojallal"
+        ],
+        "locator": "arXiv:2612.08785v1, §6, Question 6.1, printed and PDF p. 17",
+        "path": "README.md",
+        "prior_credit": "Mojallal’s Theorem 1.1 gives a connected graph with gap 1/3, and Corollary 5.1 gives arbitrarily large gaps by disjoint unions. TrureTuring contributors give an affirmative solution by constructing a family of connected graphs of maximum degree at most 70 with an unbounded gap in connected_bounded_degree_gap_unbounded at the cited revision.",
+        "revision": "d2c81f66dc978eee145daa5996bdbeabc550e201",
+        "sha256": "c061c21b72189e911d81715a0f44d0bbab74a86df75d8ae15aa684eec136da24"
+      },
+      "state": "preparing",
+      "target_digest": "1543c9ee7044c1699ac4d8721bd32b53bc328859880240e238116267dcd21af8"
+    }
+  }
 }
